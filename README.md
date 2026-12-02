@@ -4,7 +4,7 @@
 
 *An interactive travel-time plot for one homogeneous layer over a dipping half-space.*
 
-![English Godographs workspace showing the two travel-time curves, parameter sliders, and export toolbar](docs/workspace-en.png)
+![English interface showing the two travel-time curves, parameter sliders, and export toolbar](docs/workspace-en.png)
 
 In the example above, the direct arrival starts at zero offset. The refracted branch starts farther along the offset axis and crosses the direct branch. Beyond the crossing, the refracted arrival reaches the receiver sooner in this model. Move either slider to see where the branches meet for a different lower-layer velocity or interface dip.
 
@@ -14,9 +14,9 @@ In the example above, the direct arrival starts at zero offset. The refracted br
 
 ## Download for Windows
 
-**[Download Godographs for Windows x64 (.exe)](https://github.com/ILYA1410/godographs/releases/latest/download/Godographs-Windows-x64.exe)**
+**[Download for Windows x64 (.exe)](https://github.com/ILYA1410/godographs/releases/latest/download/Godographs-Windows-x64.exe)**
 
-Open the downloaded executable and select your language in the top-right corner. On first launch it unpacks the application into `%LOCALAPPDATA%\Godographs\1.0.0`. A separate Python installation is unnecessary.
+Open the downloaded executable and select your language in the top-right corner. On first launch it unpacks the application into a versioned folder under `%LOCALAPPDATA%\Godographs`. A separate Python installation is unnecessary.
 
 ## Run from source
 

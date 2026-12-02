@@ -17,14 +17,15 @@ UPPER_VELOCITY = 600
 NORMAL_DEPTH = 15
 DEMO_VELOCITY = 2200
 DEMO_DIP = 18
-PAPER = '#f7f3e9'
+PAPER = '#ffffff'
+GRID = '#c8cdd1'
 INK = '#21383a'
 DIRECT = '#176b72'
 REFRACTED = ('#a6312b', '#bb541d', '#927400')
 
 TEXT = {
     'en': {
-        'name': 'Godographs', 'subtitle': 'Seismic travel times · dipping interface',
+        'subtitle': 'Seismic travel times · dipping interface',
         'velocity': 'Lower-layer velocity (m/s)', 'dip': 'Interface dip (°)',
         'color': 'Refracted curve color', 'colors': ('Red', 'Orange', 'Gold'),
         'reset': 'Reset example', 'help': 'Guide',
@@ -36,7 +37,7 @@ TEXT = {
                   'Subplots': 'Subplots', 'Customize': 'Customize', 'Save': 'Save'},
     },
     'ru': {
-        'name': 'Годографы', 'subtitle': 'Время пробега · наклонная граница',
+        'subtitle': 'Время пробега · наклонная граница',
         'velocity': 'Скорость нижнего слоя (м/с)', 'dip': 'Угол наклона границы (°)',
         'color': 'Цвет преломлённой волны', 'colors': ('Красный', 'Оранжевый', 'Золотистый'),
         'reset': 'Сбросить пример', 'help': 'Инструкция',
@@ -75,31 +76,29 @@ class Godographs(QMainWindow):
         self.language = language
         self.resize(960, 700)
         self.setMinimumSize(760, 610)
-        self.setStyleSheet('QMainWindow, QWidget#workspace { background: #f7f3e9; color: #21383a; } '
-                           'QLabel#title { font-size: 25px; font-weight: bold; color: #21383a; } '
-                           'QLabel#constants { color: #51605e; }')
+        # A space keeps Qt from substituting the executable name in the title bar.
+        self.setWindowTitle(' ')
+        self.setStyleSheet(
+            f'QMainWindow, QWidget#workspace {{ background: {PAPER}; color: {INK}; }} '
+            'QLabel#constants { color: #515b62; }'
+        )
         workspace = QWidget(objectName='workspace')
         self.setCentralWidget(workspace)
         layout = QVBoxLayout(workspace)
         layout.setContentsMargins(16, 11, 16, 12)
 
-        header = QHBoxLayout()
-        self.title = QLabel(objectName='title')
-        header.addWidget(self.title)
-        header.addStretch()
         self.languages = QComboBox()
         for key, name in [('en', 'English'), ('ru', 'Русский')]:
             self.languages.addItem(name, key)
         self.languages.setCurrentIndex(self.languages.findData(language))
-        header.addWidget(self.languages)
-        layout.addLayout(header)
+        layout.addWidget(self.languages, alignment=Qt.AlignmentFlag.AlignRight)
 
         self.figure = Figure(facecolor=PAPER, layout='constrained')
         self.axes = self.figure.add_subplot()
-        self.axes.set_facecolor('#fdfaf2')
+        self.axes.set_facecolor(PAPER)
         self.axes.set(xlim=(0, 200), ylim=(0, 350))
         self.axes.spines[['top', 'right']].set_visible(False)
-        self.axes.grid(True, color='#c6c9bb', alpha=.72, linewidth=.8)
+        self.axes.grid(True, color=GRID, alpha=.72, linewidth=.8)
         self.axes.set_axisbelow(True)
         self.axes.tick_params(colors=INK)
         self.direct, = self.axes.plot([], [], color=DIRECT, linewidth=2.4)
@@ -165,8 +164,6 @@ class Godographs(QMainWindow):
     def translate(self):
         self.language = self.languages.currentData()
         text = TEXT[self.language]
-        self.setWindowTitle(text['name'])
-        self.title.setText(text['name'])
         self.velocity_label.setText(text['velocity'])
         self.dip_label.setText(text['dip'])
         self.color_label.setText(text['color'])
@@ -195,7 +192,7 @@ class Godographs(QMainWindow):
         self.direct.set_data(offsets, direct)
         self.refracted.set_data(refraction_offsets, refracted)
         self.refracted.set_color(REFRACTED[self.palette.currentIndex()])
-        self.axes.legend(loc='upper left', facecolor='#fdfaf2', framealpha=1, edgecolor='#c6c9bb')
+        self.axes.legend(loc='upper left', facecolor=PAPER, framealpha=1, edgecolor=GRID)
         self.canvas.draw_idle()
 
     def reset(self):
@@ -214,6 +211,7 @@ def main():
     parser.add_argument('--lang', choices=('en', 'ru'), default='en')
     args = parser.parse_args()
     app = QApplication([sys.argv[0]])
+    app.styleHints().setColorScheme(Qt.ColorScheme.Light)
     window = Godographs(args.lang)
     window.show()
     return app.exec()

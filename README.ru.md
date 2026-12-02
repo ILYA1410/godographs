@@ -14,9 +14,9 @@
 
 ## Скачать для Windows
 
-**[Скачать «Годографы» для Windows x64 (.exe)](https://github.com/ILYA1410/godographs/releases/latest/download/Godographs-Windows-x64.exe)**
+**[Скачать для Windows x64 (.exe)](https://github.com/ILYA1410/godographs/releases/latest/download/Godographs-Windows-x64.exe)**
 
-Откройте скачанный файл и выберите язык в правом верхнем углу. При первом запуске программа распакуется в `%LOCALAPPDATA%\Godographs\1.0.0`. Устанавливать Python отдельно не требуется.
+Откройте скачанный файл и выберите язык в правом верхнем углу. При первом запуске программа распакуется в папку своей версии внутри `%LOCALAPPDATA%\Godographs`. Устанавливать Python отдельно не требуется.
 
 ## Запуск из исходников
 
