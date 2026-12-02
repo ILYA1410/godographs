@@ -4,13 +4,13 @@ import argparse
 import sys
 
 import numpy as np
-from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
-from matplotlib.figure import Figure
-from PyQt5.QtCore import QSignalBlocker, Qt
-from PyQt5.QtWidgets import (
+from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtWidgets import (
     QApplication, QComboBox, QFormLayout, QHBoxLayout, QLabel, QMainWindow,
     QMessageBox, QPushButton, QSlider, QSpinBox, QVBoxLayout, QWidget,
 )
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
+from matplotlib.figure import Figure
 
 
 UPPER_VELOCITY = 600
@@ -216,7 +216,7 @@ def main():
     app = QApplication([sys.argv[0]])
     window = Godographs(args.lang)
     window.show()
-    return app.exec_()
+    return app.exec()
 
 
 if __name__ == '__main__':

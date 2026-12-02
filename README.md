@@ -12,7 +12,13 @@ In the example above, the direct arrival starts at zero offset. The refracted br
 | --- | --- |
 | Upper-layer velocity of 600 m/s and perpendicular depth of 15 m | Lower-layer velocity from 1,000 to 3,000 m/s and interface dip from 0° to 20° |
 
-## Run it
+## Download for Windows
+
+**[Download Godographs for Windows x64 (.exe)](https://github.com/ILYA1410/godographs/releases/latest/download/Godographs-Windows-x64.exe)**
+
+Open the downloaded executable and select your language in the top-right corner. On first launch it unpacks the application into `%LOCALAPPDATA%\Godographs\1.0.0`. A separate Python installation is unnecessary.
+
+## Run from source
 
 Use Python 3.10 or later in a desktop environment. From the repository directory, install the dependencies in your Python environment and launch the English or Russian interface.
 
